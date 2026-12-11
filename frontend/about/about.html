@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html class="dark" lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+  <title>About — Steam Dev Helper</title>
+  <link href="https://fonts.googleapis.com" rel="preconnect"/>
+  <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+    <link rel="stylesheet" href="../tailwind.css"/>
+  <link rel="stylesheet" href="about.css"/>
+</head>
+<body class="bg-surface text-on-surface min-h-screen flex flex-col antialiased font-body-md text-body-md">
+<!-- TopNavBar -->
+<header class="sticky top-0 z-30 w-full border-b border-outline-variant dark:border-outline-variant bg-surface dark:bg-surface">
+  <div class="flex justify-between items-center w-full max-w-6xl mx-auto px-6 py-4">
+    <a class="flex items-center gap-3 font-title-lg text-title-lg text-on-surface dark:text-on-surface focus:outline-none focus:ring-1 focus:ring-primary dark:focus:ring-primary rounded-lg" href="../index/index.html">
+      <span class="w-8 h-8 rounded-lg bg-primary-container flex items-center justify-center text-on-primary-container">
+        <span class="material-symbols-outlined text-[18px]">analytics</span>
+      </span>
+      <span>Steam Dev Helper</span>
+    </a>
+    <nav aria-label="Primary Navigation" class="hidden md:flex items-center gap-6">
+      <a class="text-on-surface-variant dark:text-on-surface-variant font-label-lg text-label-lg hover:text-on-surface dark:hover:text-on-surface transition-colors duration-150 focus:outline-none focus:ring-1 focus:ring-primary dark:focus:ring-primary rounded-lg px-1 py-0.5" href="../index/index.html">Home</a>
+        <a class="text-on-surface-variant dark:text-on-surface-variant font-label-lg text-label-lg hover:text-on-surface dark:hover:text-on-surface transition-colors duration-150 focus:outline-none focus:ring-1 focus:ring-primary dark:focus:ring-primary rounded-lg px-1 py-0.5" href="../rating-predictor/rating-predictor.html">Rating Predictor</a>
+        <a class="text-on-surface-variant dark:text-on-surface-variant font-label-lg text-label-lg hover:text-on-surface dark:hover:text-on-surface transition-colors duration-150 focus:outline-none focus:ring-1 focus:ring-primary dark:focus:ring-primary rounded-lg px-1 py-0.5" href="../price-classifier/price-classifier.html">Price Classifier</a>
+        <a class="text-on-surface-variant dark:text-on-surface-variant font-label-lg text-label-lg hover:text-on-surface dark:hover:text-on-surface transition-colors duration-150 focus:outline-none focus:ring-1 focus:ring-primary dark:focus:ring-primary rounded-lg px-1 py-0.5" href="../market-insights/market-insights.html">Market Insights</a>
+        <a aria-current="page" class="text-primary dark:text-primary font-label-lg text-label-lg border-b-2 border-primary dark:border-primary pb-1 hover:text-on-surface dark:hover:text-on-surface transition-colors duration-150 focus:outline-none focus:ring-1 focus:ring-primary dark:focus:ring-primary rounded-lg px-1" href="../about/about.html">About</a>
+    </nav>
+    <div class="flex items-center gap-3">
+      <button aria-label="Account" id="account-btn" class="w-9 h-9 rounded-full bg-surface-container-low border border-outline-variant flex items-center justify-center text-on-surface-variant hover:text-on-surface transition-colors duration-150 focus:outline-none focus:ring-1 focus:ring-primary dark:focus:ring-primary" type="button">
+        <span class="material-symbols-outlined">account_circle</span>
+      </button>
+      <button aria-label="Toggle Menu" aria-expanded="false" id="mobile-menu-btn" class="md:hidden w-9 h-9 rounded-lg bg-surface-container-low border border-outline-variant flex items-center justify-center text-on-surface-variant hover:text-on-surface transition-colors duration-150 focus:outline-none focus:ring-1 focus:ring-primary" type="button">
+        <span class="material-symbols-outlined">menu</span>
+      </button>
+    </div>
+  </div>
+  <!-- Mobile Navigation Drawer -->
+  <div id="mobile-menu" class="hidden md:hidden border-t border-outline-variant bg-surface px-6 py-3 space-y-1">
+    <a class="block px-3 py-2 rounded-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container font-label-lg text-label-lg transition-colors" href="../index/index.html">Home</a>
+      <a class="block px-3 py-2 rounded-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container font-label-lg text-label-lg transition-colors" href="../rating-predictor/rating-predictor.html">Rating Predictor</a>
+      <a class="block px-3 py-2 rounded-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container font-label-lg text-label-lg transition-colors" href="../price-classifier/price-classifier.html">Price Classifier</a>
+      <a class="block px-3 py-2 rounded-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container font-label-lg text-label-lg transition-colors" href="../market-insights/market-insights.html">Market Insights</a>
+      <a aria-current="page" class="block px-3 py-2 rounded-lg bg-primary-container/15 text-primary font-label-lg text-label-lg" href="../about/about.html">About</a>
+  </div>
+</header>
+
+<!-- Main Content -->
+<main class="flex-1 w-full max-w-6xl mx-auto px-6 py-10">
+  <div class="flex flex-col w-full">
+    <div class="max-w-3xl mx-auto w-full flex flex-col gap-space-xl">
+      <section class="flex flex-col gap-space-md">
+        <div class="flex items-center gap-space-sm">
+          <span class="font-label-md text-label-md text-primary uppercase tracking-wider">01 / Overview</span>
+        </div>
+        <h1 class="font-display-lg text-display-lg-mobile md:text-display-lg text-on-surface">
+          A straightforward pricing and rating sanity check for PC releases.
+        </h1>
+        <p class="font-body-lg text-body-lg text-on-surface-variant">
+          Steam Dev Helper compares your game's tags, developer, and publisher against a dataset of 2,614 top Steam games.
+        </p>
+      </section>
+
+      <section class="bg-surface-container-low border border-outline-variant rounded-xl p-space-lg flex flex-col gap-space-md shadow-sm">
+        <div class="flex items-center justify-between">
+          <h2 class="font-headline-sm text-headline-sm text-on-surface">What the project does</h2>
+          <span class="material-symbols-outlined text-primary text-[24px]">analytics</span>
+        </div>
+        <p class="font-body-md text-body-md text-on-surface-variant">
+          Steam Dev Helper uses machine learning trained on top Steam releases to predict a game's positive review ratio and recommended price tier from pre-release metadata.
+        </p>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-space-md pt-space-sm">
+          <a href="../price-classifier/price-classifier.html" class="bg-surface-container border border-outline-variant hover:border-primary/50 rounded-lg p-space-md flex items-start gap-space-sm transition-colors">
+            <span class="material-symbols-outlined text-primary text-[20px] mt-0.5">sell</span>
+            <div class="flex flex-col gap-space-xs">
+              <span class="font-label-lg text-label-lg text-on-surface">Price Tier Guidance</span>
+              <span class="font-body-sm text-body-sm text-on-surface-variant">Classifies your game into one of three Steam price tiers based on comparable titles.</span>
+            </div>
+          </a>
+          <a href="../rating-predictor/rating-predictor.html" class="bg-surface-container border border-outline-variant hover:border-primary/50 rounded-lg p-space-md flex items-start gap-space-sm transition-colors">
+            <span class="material-symbols-outlined text-primary text-[20px] mt-0.5">star_half</span>
+            <div class="flex flex-col gap-space-xs">
+              <span class="font-label-lg text-label-lg text-on-surface">Rating Expectations</span>
+              <span class="font-body-sm text-body-sm text-on-surface-variant">Estimates likely reception based on tags, developer and publisher.</span>
+            </div>
+          </a>
+        </div>
+      </section>
+
+      <section class="bg-surface-container-low border border-outline-variant rounded-xl p-space-lg flex flex-col gap-space-md shadow-sm">
+        <div class="flex items-center justify-between">
+          <h2 class="font-headline-sm text-headline-sm text-on-surface">The dataset source</h2>
+          <span class="material-symbols-outlined text-primary text-[24px]">database</span>
+        </div>
+        <p class="font-body-md text-body-md text-on-surface-variant">
+          The models are built from <span class="text-on-surface font-label-lg">2,614 top Steam games</span> from SteamSpy (owners, reviews, price, tags, developer, publisher).
+        </p>
+        <div class="flex flex-wrap gap-space-sm pt-space-xs" id="feature-pills">
+          <button type="button" data-desc="Normalized Steam tags vectorized with TF-IDF (unigrams and bigrams, up to 1,200 terms)." class="feature-pill bg-surface-container-high text-on-surface-variant hover:text-primary border border-outline-variant font-label-md text-label-md px-space-sm py-space-xs rounded-lg transition-colors">Tags</button>
+          <button type="button" data-desc="Developer studio name encoded using one-hot encoding and target encoding." class="feature-pill bg-surface-container-high text-on-surface-variant hover:text-primary border border-outline-variant font-label-md text-label-md px-space-sm py-space-xs rounded-lg transition-colors">Developer</button>
+          <button type="button" data-desc="Publisher name encoded using one-hot encoding and target encoding." class="feature-pill bg-surface-container-high text-on-surface-variant hover:text-primary border border-outline-variant font-label-md text-label-md px-space-sm py-space-xs rounded-lg transition-colors">Publisher</button>
+          <button type="button" data-desc="Binary indicator set to 1 when developer and publisher match." class="feature-pill bg-surface-container-high text-on-surface-variant hover:text-primary border border-outline-variant font-label-md text-label-md px-space-sm py-space-xs rounded-lg transition-colors">Self-published</button>
+          <button type="button" data-desc="Binary indicator set to 1 when the Indie tag is present." class="feature-pill bg-surface-container-high text-on-surface-variant hover:text-primary border border-outline-variant font-label-md text-label-md px-space-sm py-space-xs rounded-lg transition-colors">Indie</button>
+          <button type="button" data-desc="Binary indicator inferred from sequel numerals in the game title." class="feature-pill bg-surface-container-high text-on-surface-variant hover:text-primary border border-outline-variant font-label-md text-label-md px-space-sm py-space-xs rounded-lg transition-colors">Sequel</button>
+          <button type="button" data-desc="Total number of unique Steam tags assigned to the game." class="feature-pill bg-surface-container-high text-on-surface-variant hover:text-primary border border-outline-variant font-label-md text-label-md px-space-sm py-space-xs rounded-lg transition-colors">Tag count</button>
+          <button type="button" data-desc="Log-transformed count of titles by the same developer in the dataset." class="feature-pill bg-surface-container-high text-on-surface-variant hover:text-primary border border-outline-variant font-label-md text-label-md px-space-sm py-space-xs rounded-lg transition-colors">Developer game count</button>
+          <button type="button" data-desc="Log-transformed count of titles by the same publisher in the dataset." class="feature-pill bg-surface-container-high text-on-surface-variant hover:text-primary border border-outline-variant font-label-md text-label-md px-space-sm py-space-xs rounded-lg transition-colors">Publisher game count</button>
+          <button type="button" data-desc="Steam App ID, where higher numbers correspond to newer releases." class="feature-pill bg-surface-container-high text-on-surface-variant hover:text-primary border border-outline-variant font-label-md text-label-md px-space-sm py-space-xs rounded-lg transition-colors">App ID / Recency</button>
+        </div>
+        <p id="feature-pill-detail" class="hidden font-body-sm text-body-sm text-primary bg-surface-container rounded-lg px-3 py-2 border border-outline-variant"></p>
+      </section>
+
+      <section class="bg-surface-container-low border border-outline-variant rounded-xl p-space-lg flex flex-col gap-space-md shadow-sm">
+        <div class="flex items-center justify-between">
+          <h2 class="font-headline-sm text-headline-sm text-on-surface">How the models work</h2>
+          <span class="material-symbols-outlined text-primary text-[24px]">model_training</span>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-space-md">
+          <div class="bg-surface-container border border-outline-variant rounded-lg p-space-md space-y-1.5">
+            <h3 class="font-label-lg text-label-lg text-on-surface">Rating model</h3>
+            <p class="font-body-sm text-body-sm text-on-surface-variant">
+              Ridge regression predicting the positive review ratio (0–100%).
+            </p>
+          </div>
+          <div class="bg-surface-container border border-outline-variant rounded-lg p-space-md space-y-1.5">
+            <h3 class="font-label-lg text-label-lg text-on-surface">Price model</h3>
+            <p class="font-body-sm text-body-sm text-on-surface-variant">
+              RBF-kernel SVM classifying 3 tiers (Cheap $0-15, Mid $20, Premium $30+) with probabilities.
+            </p>
+          </div>
+        </div>
+        <div class="bg-surface-container border border-outline-variant rounded-lg p-space-md space-y-1.5">
+          <h3 class="font-label-lg text-label-lg text-on-surface">Feature pipeline</h3>
+          <p class="font-body-sm text-body-sm text-on-surface-variant">
+            TF-IDF over tags (unigrams + bigrams, 1,200 terms), one-hot + target encoding for developer and publisher, and scaled numeric features.
+          </p>
+        </div>
+      </section>
+
+      <section class="bg-surface-container-low border border-outline-variant rounded-xl p-space-lg flex flex-col gap-space-md shadow-sm">
+        <div class="flex items-center justify-between">
+          <h2 class="font-headline-sm text-headline-sm text-on-surface">Limitations</h2>
+          <span class="material-symbols-outlined text-tertiary text-[24px]">info</span>
+        </div>
+        <p class="font-body-md text-body-md text-on-surface-variant">
+          Predictions reflect historical patterns and cannot account for actual game quality, marketing reach, viral trends, or post-launch updates. The dataset contains only popular games (SteamSpy top list), so predictions skew optimistic.
+        </p>
+      </section>
+
+      <section class="bg-surface-container-low border border-outline-variant rounded-xl p-space-lg flex flex-col gap-space-md shadow-sm">
+        <div class="flex items-center justify-between">
+          <h2 class="font-headline-sm text-headline-sm text-on-surface">Project background</h2>
+          <span class="material-symbols-outlined text-primary text-[24px]">school</span>
+        </div>
+        <p class="font-body-md text-body-md text-on-surface-variant">
+          Built as a university assignment.
+        </p>
+        <div class="pt-space-sm flex flex-wrap items-center gap-space-md">
+          <a class="bg-primary-container text-on-primary-container font-label-lg text-label-lg px-space-lg py-space-sm rounded-lg hover:bg-primary hover:text-on-primary transition-colors" href="../rating-predictor/rating-predictor.html">
+            Try the Rating Predictor
+          </a>
+          <a class="bg-surface-container-high text-primary font-label-lg text-label-lg px-space-lg py-space-sm rounded-lg hover:bg-surface-container-highest transition-colors" href="../price-classifier/price-classifier.html">
+            Open Price Classifier
+          </a>
+        </div>
+      </section>
+    </div>
+  </div>
+</main>
+
+<!-- Footer -->
+<footer class="w-full border-t border-outline-variant dark:border-outline-variant bg-surface dark:bg-surface mt-auto">
+  <div class="flex flex-col sm:flex-row justify-between items-center w-full max-w-6xl mx-auto px-6 py-6 gap-4">
+    <p class="font-body-sm text-body-sm text-on-surface-variant dark:text-on-surface-variant">
+      Steam Dev Helper — Machine learning rating &amp; pricing insights for indie developers. © 2026 Steam Dev Helper.
+    </p>
+    <div class="flex items-center gap-4 font-body-sm text-body-sm text-on-surface-variant">
+      <a href="../index/index.html" class="hover:text-on-surface transition-colors">Home</a>
+      <a href="../rating-predictor/rating-predictor.html" class="hover:text-on-surface transition-colors">Predictor</a>
+      <a href="../price-classifier/price-classifier.html" class="hover:text-on-surface transition-colors">Classifier</a>
+      <a href="../market-insights/market-insights.html" class="hover:text-on-surface transition-colors">Insights</a>
+      <a href="../about/about.html" class="hover:text-on-surface transition-colors">About</a>
+    </div>
+  </div>
+</footer>
+  <script src="../api.js"></script>
+  <script src="about.js"></script>
+</body>
+</html>

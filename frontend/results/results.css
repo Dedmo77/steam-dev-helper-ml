@@ -1,0 +1,30 @@
+@layer base {
+  html, body {
+    margin: 0;
+    padding: 0;
+  }
+  body {
+    overscroll-behavior: none;
+  }
+  main > :first-child {
+    margin-top: 0 !important;
+  }
+  main > :last-child {
+    margin-bottom: 0 !important;
+  }
+}
+
+::-webkit-scrollbar {
+  display: none;
+}
+
+.nav-transition {
+  transition: color 150ms ease, border-color 150ms ease;
+}
+
+.tier-box {
+  transition: transform 150ms ease, border-color 150ms ease;
+}
+.tier-box:hover {
+  transform: translateY(-2px);
+}

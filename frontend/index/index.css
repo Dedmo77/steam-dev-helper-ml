@@ -1,0 +1,38 @@
+@layer base {
+  html, body {
+    margin: 0;
+    padding: 0;
+  }
+  body {
+    overscroll-behavior: none;
+  }
+  main > :first-child {
+    margin-top: 0 !important;
+  }
+  main > :last-child {
+    margin-bottom: 0 !important;
+  }
+}
+
+::-webkit-scrollbar {
+  display: none;
+}
+
+.nav-transition {
+  transition: color 150ms ease, border-color 150ms ease;
+}
+
+.confidence-curve {
+  stroke-dasharray: 280;
+  stroke-dashoffset: 0;
+  animation: drawCurve 1.2s ease-out forwards;
+}
+
+@keyframes drawCurve {
+  from {
+    stroke-dashoffset: 280;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}

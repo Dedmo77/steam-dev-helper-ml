@@ -1,0 +1,25 @@
+{
+  "name": "steam-dev-helper-ml",
+  "version": "1.0.0",
+  "description": "Steam Dev Helper ML - frontend build tooling (Tailwind CSS)",
+  "scripts": {
+    "build:css": "tailwindcss -c tailwind.config.js -i frontend/tailwind.input.css -o frontend/tailwind.css --minify",
+    "watch:css": "tailwindcss -c tailwind.config.js -i frontend/tailwind.input.css -o frontend/tailwind.css --watch"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/DeletedArch/steam-dev-helper-ml.git"
+  },
+  "keywords": [],
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/DeletedArch/steam-dev-helper-ml/issues"
+  },
+  "homepage": "https://github.com/DeletedArch/steam-dev-helper-ml#readme",
+  "devDependencies": {
+    "@tailwindcss/container-queries": "^0.1.1",
+    "@tailwindcss/forms": "^0.5.11",
+    "tailwindcss": "^3.4.19"
+  },
+  "private": true
+}
