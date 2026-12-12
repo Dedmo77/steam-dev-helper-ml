@@ -49,11 +49,3 @@ const response = await fetch("/predict", {
 });
 console.log(await response.json());
 ```
-
-## Deploy (Render.com Free Tier)
-
-1. Commit everything, including `frontend/tailwind.css` and `data/steamspy_top2.6k.csv`, and push to GitHub.
-2. In the [Render Dashboard](https://dashboard.render.com/), click **New +** → **Blueprint**, select this repo and click **Apply**. `render.yaml` handles the rest.
-3. After ~2–3 minutes, open `https://<your-url>.onrender.com/`.
-
-> **Note:** Free instances sleep after 15 minutes of inactivity; the first request afterwards takes ~30–50 seconds.
