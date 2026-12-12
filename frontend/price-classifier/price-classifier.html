@@ -86,7 +86,8 @@
         <div>
           <label class="block font-body-sm text-body-sm text-on-surface-variant mb-space-xs" for="tag-input">Tags (Press Enter to add)</label>
           <div class="flex flex-wrap items-center gap-2 bg-surface-container-lowest border border-outline-variant rounded-lg px-3 py-2 min-h-[44px] focus-within:border-primary-container" id="tags-container">
-            <input class="flex-1 min-w-[100px] bg-transparent border-0 p-0 font-body-md text-body-md text-on-surface placeholder:text-outline focus:ring-0 focus:outline-none" id="tag-input" placeholder="Add tag..." type="text"/>
+            <input class="flex-1 min-w-[100px] bg-transparent border-0 p-0 font-body-md text-body-md text-on-surface placeholder:text-outline focus:ring-0 focus:outline-none" id="tag-input" list="tag-options" autocomplete="off" placeholder="Add tag..." type="text"/>
+            <datalist id="tag-options"></datalist>
           </div>
         </div>
 

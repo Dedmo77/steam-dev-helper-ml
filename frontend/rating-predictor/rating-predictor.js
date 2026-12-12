@@ -35,6 +35,7 @@ document.addEventListener("DOMContentLoaded", () => {
 document.addEventListener("DOMContentLoaded", () => {
   const tagsContainer = document.getElementById("tags-container");
   const tagInput = document.getElementById("tag-input");
+  const tagOptions = document.getElementById("tag-options");
   const predictorForm = document.getElementById("predictor-form");
   const errorEl = document.getElementById("form-error");
   const statusEl = document.getElementById("form-status");
@@ -98,7 +99,44 @@ document.addEventListener("DOMContentLoaded", () => {
       e.preventDefault();
       addTagChip(tagInput.value);
       tagInput.value = "";
+      tagOptions.replaceChildren();
     }
+  });
+
+  // Tag suggestions from the dataset (native datalist, max 5 closest matches)
+  let knownTags = [];
+  apiGet("/tags")
+    .then((data) => {
+      knownTags = data.tags || [];
+    })
+    .catch(() => {}); // suggestions are optional
+
+  function updateTagOptions() {
+    const q = tagInput.value.trim().toLowerCase();
+    tagOptions.replaceChildren();
+    if (!q) return;
+    // Tags starting with the text first, then tags containing it (both keep most-common-first order)
+    const starts = knownTags.filter((t) => t.toLowerCase().startsWith(q));
+    const contains = knownTags.filter((t) => !t.toLowerCase().startsWith(q) && t.toLowerCase().includes(q));
+    starts.concat(contains).slice(0, 5).forEach((tag) => {
+      const opt = document.createElement("option");
+      opt.value = tag;
+      tagOptions.appendChild(opt);
+    });
+  }
+
+  tagInput.addEventListener("input", (e) => {
+    // Picking a suggestion adds it as a chip right away
+    if (!e.inputType || e.inputType === "insertReplacementText") {
+      const match = knownTags.find((t) => t.toLowerCase() === tagInput.value.trim().toLowerCase());
+      if (match) {
+        addTagChip(match);
+        tagInput.value = "";
+        tagOptions.replaceChildren();
+        return;
+      }
+    }
+    updateTagOptions();
   });
 
   predictorForm.addEventListener("submit", async (e) => {
